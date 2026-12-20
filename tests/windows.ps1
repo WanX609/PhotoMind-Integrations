@@ -9,7 +9,9 @@ try {
     $env:PHOTOMIND_CLI = $null
     New-Item -ItemType File -Path $env:PHOTOMIND_DESKTOP | Out-Null
     $python = Join-Path $runtime 'python.exe'
-    Add-Type -OutputType ConsoleApplication -OutputAssembly $python -TypeDefinition @'
+    # Compile out of process so the runner never loads and locks the fixture.
+    $source = Join-Path $dir 'TestCli.cs'
+    @'
 public class TestCli {
     public static int Main(string[] args) {
         var expected = System.Environment.GetEnvironmentVariable("PM_ARGS");
@@ -18,7 +20,9 @@ public class TestCli {
         return 0;
     }
 }
-'@
+'@ | Set-Content -Encoding ASCII -LiteralPath $source
+    & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo "/out:$python" $source
+    if ($LASTEXITCODE -ne 0) { throw 'Fixture compilation failed' }
     $env:PM_VERSION = 'Impasto 0.9.0'
     $env:PM_ARGS = '-I -B -X utf8 -m impasto --version'
     $p = & $discover
