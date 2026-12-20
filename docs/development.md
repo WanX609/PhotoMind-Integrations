@@ -45,9 +45,15 @@ python tests/mcp_smoke.py
 | Claude Code 2.1.353 | 本地市场验证及更新、安装、移除、重装、安装缓存发现、plugin validate --profile directory plugins/claude |
 | DSH 0.3.0-rc.4 | tgz 安装、--dump-config、移除与重装，在真实 Cordis 和 SkillRegistry 中列出、读取、卸载技能 |
 
-未验证有模型凭证的对话触发、跨版本远端更新或市场在线审核。PowerShell 脚本已在 Linux 做解析检查。Windows 工作流用模拟可执行文件测试参数传递，以下仍需 Windows x64 本机验收。
+未验证有模型凭证的对话触发、跨版本远端更新或市场在线审核。PowerShell 脚本已在 Linux 做解析检查。Windows 工作流用模拟可执行文件测试参数传递，以下为 Windows x64 本机复测清单。
 
 1. 全新用户安装桌面版，不设置变量，检查 discover.ps1 的 cli、version 和 desktop。用含空格与中文的便携包路径再测 PHOTOMIND_DESKTOP，确认没有调用其他安装。
 2. 三个客户端分别发起实时新建，确认 watch=ready 后才收到首笔。拒绝启动权限，确认只留一份空稿。恢复权限，重新连接并在同一文件继续。
 3. 使用受限保存目录，确认失败后只申请必要权限。人工接手后用旧修订提交，应拒绝写入。确认断开观看没有转移写入权。
 4. 在新会话重开 .photomind 与 .impasto，检查图层、中文标签和导出文件。独立卸载各插件，确认原工程与另外两个客户端不受影响。
+
+## Windows x64 验收记录
+
+- 从 PhotoMind 的 fd15e1d 源码用 maturin build --release --locked 构建，在独立 Python 3.12 环境安装 wheel。激活环境后在插件仓库执行 `$env:TEST_VIDEO=1` 和 `python tests/engine.py`。使用 PATH 发现 impasto.exe。便携版测试另设 PHOTOMIND_DESKTOP，覆盖含中文和空格的目录及内置 Python 参数。
+- Codex CLI 0.171.0 在独立 CODEX_HOME 从 GitHub 安装、移除、重装 0.1.0，另从本地市场安装 0.1.1、读取已有工程并卸载。Windows 上 Claude Code 仅模拟解包、发现和读写，DSH 测试覆盖技能提供器及解包后的 CLI 调用。
+- 本地 PhotoMind 0.16.0 便携包确认 watch=ready 后首笔可见。独立 Windows 桌面运行主程序的 check_live.py、check_live.py --collaboration 和 check_handoff.py，覆盖停止、接手、重连、冲突、独立副本与视频解码。接手由程序自测触发。该便携包未公开发行，不能据此推断安装版首次启动或商店审核结果。

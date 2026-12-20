@@ -1,7 +1,7 @@
 {
   "name": "photomind",
-  "version": "0.1.0",
-  "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "version": "0.1.1",
+  "description": "Create and revise editable PhotoMind paintings with a separately installed local Impasto 0.9.x engine.",
   "author": {
     "name": "WanX609"
   },
@@ -10,7 +10,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "PhotoMind",
-    "shortDescription": "The most agent-native Photoshop",
+    "shortDescription": "Paint and edit local artwork",
     "developerName": "WanX609",
     "category": "Design",
     "capabilities": [
@@ -23,6 +23,9 @@
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "brandColor": "#453283",
-    "longDescription": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
-  }
+    "longDescription": "Create layered paintings, preview changes and export PNG or layered PSD files. Requires local command execution, access to your artwork folder and a separate Impasto 0.9.x installation. Live viewing requires PhotoMind on Windows. Video export requires FFmpeg.",
+    "websiteURL": "https://github.com/WanX609/PhotoMind-Integrations",
+    "supportURL": "https://github.com/WanX609/PhotoMind-Integrations/issues"
+  },
+  "requires_local_executor": true
 }

@@ -16,11 +16,23 @@ class Engine(unittest.TestCase):
 
     def run_session(self, root):
         env = dict(os.environ, IMPASTO_LIVE="0", PYTHONUTF8="1")
-        helper = Path(__file__).resolve().parents[1] / "shared/discover.sh"
-        cli = subprocess.check_output(["sh", helper], cwd=root, env=env, text=True).strip()
+        shared = Path(__file__).resolve().parents[1] / "shared"
+        if os.name == "nt":
+            env["PM_DISCOVER"] = str(shared / "discover.ps1")
+            command = [
+                "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                "[Console]::OutputEncoding = [Text.Encoding]::UTF8; "
+                "$ErrorActionPreference='Stop'; & $env:PM_DISCOVER | ConvertTo-Json -Compress",
+            ]
+            info = json.loads(subprocess.check_output(command, cwd=root, env=env, encoding="utf8"))
+            cli = [info["cli"], *info["prefix"]]
+        else:
+            cli = [subprocess.check_output(
+                ["sh", shared / "discover.sh"], cwd=root, env=env, text=True
+            ).strip()]
 
         def call(*args, status=0):
-            proc = subprocess.run([cli, *args], cwd=root, env=env, capture_output=True,
+            proc = subprocess.run([*cli, *args], cwd=root, env=env, capture_output=True,
                                   encoding="utf8", timeout=60)
             self.assertEqual(proc.returncode, status, proc.stderr or proc.stdout)
             return json.loads(proc.stderr if status else proc.stdout)

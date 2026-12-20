@@ -10,13 +10,13 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 在 Codex、Claude Code 或 DeepSeek Harness（DSH）里直接说「用 PhotoMind 画一张日落海报，保留可编辑工程，另给我一份 PNG」。插件让 Agent 使用本机的 [PhotoMind](https://github.com/WanX609/PhotoMind) 绘画、试稿、继续编辑和导出。无需安装桌面端的人机协作或快捷键插件。
 
-**当前为 0.1.0 候选版。** 三个平台独立安装。没有向官方目录投稿或发布 Release。插件只提供按需加载的技能与本地发现脚本，不捆绑引擎，不自动注册 MCP、启动服务或下载软件。
+**候选版为 Codex 0.1.1、Claude Code 和 DSH 0.1.0。** 三个平台独立安装。没有向官方目录投稿或发布 Release。插件只提供按需加载的技能与本地发现脚本，不捆绑引擎，不自动注册 MCP、启动服务或下载软件。
 
 ## 准备画室
 
-1. Windows x64 使用 [PhotoMind 桌面安装版或完整便携包](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md)。只需要无头绘画也可以按[引擎指南](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md)安装 Impasto 0.9.x，在激活的环境里启动 Agent。视频导出另需 FFmpeg。
+1. 按[引擎指南](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md#安装和打开)从源码安装 Impasto 0.9.x，在激活的环境里启动 Agent。Windows x64 实时观看另需[桌面版](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md)，目前需自行构建或使用可信的现有安装。视频导出另需 FFmpeg。
 2. Agent 需要本机命令执行权限和画作目录的读写权限。远端沙箱看不到个人电脑的桌面。请只使用可信的安装目录和 PATH。模型提供商可能接收工作路径、预览图和命令结果，请按客户端的隐私策略授权。
-3. 选择一个客户端安装。以下 GitHub 命令默认读取主分支，合并前请在已检出的本分支根目录使用本地安装方式。安装后新开一次会话。
+3. 选择一个客户端安装。以下 GitHub 命令默认读取主分支。安装后新开一次会话。
 
 ### Codex
 
@@ -63,6 +63,6 @@ Windows 自动检查常见安装目录及 PATH，其他系统查找 impasto。�
 
 ## 验证范围与许可
 
-Linux 已验证三个客户端的本地安装、真实 CLI 无头改稿、冲突保护、PNG、PSD、MP4 以及 MCP stdio。尚需 Windows 本机验证安装路径、便携版、桌面接力与实时首笔。自然语言示例未进行付费模型端到端测试。详见[测试记录](docs/development.md)。
+Linux 已验证三个客户端的本地安装、真实 CLI 无头改稿、冲突保护、PNG、PSD、MP4 以及 MCP stdio。Windows 已验证 Codex 从 GitHub 安装、便携版实时首笔及桌面接力。Windows 上的 Claude Code 仅模拟插件加载，未验证全新安装版自动发现。自然语言示例未进行付费模型端到端测试。详见[测试记录](docs/development.md)。
 
 [MIT](LICENSE)。本仓库只分发适配代码和原创资源。PhotoMind 引擎另按其 [AGPL-3.0-only 和商业授权条款](https://github.com/WanX609/PhotoMind/blob/main/LICENSING.md)提供。

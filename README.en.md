@@ -6,15 +6,15 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 [中文](README.md) · [Development and verification](docs/development.md) · [Marketplace guide](docs/markets.md)
 
-Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Version 0.1.0 is a candidate build. No official marketplace submission or GitHub Release has been made.
+Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Candidate versions are 0.1.1 for Codex and 0.1.0 for Claude Code and DSH. No official marketplace submission or GitHub Release has been made.
 
 ## Before installing
 
-Use the [Windows x64 installer or complete portable distribution](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md), or install the [Impasto 0.9.x engine](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md) and start your agent in its activated environment. Video needs FFmpeg. Grant shell and artwork folder access on the same machine. A cloud agent cannot see a separate PC's viewer. Trust the executable search path and consider which file paths, images and command results your agent sends to its model provider.
+Build the [Impasto 0.9.x engine](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md) from source and start your agent in its activated environment. For live viewing, build the [Windows x64 desktop app](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md) or use an existing trusted installation. Video needs FFmpeg. Grant shell and artwork folder access on the same machine. A cloud agent cannot see a separate PC's viewer. Trust the executable search path and consider which file paths, images and command results your agent sends to its model provider.
 
 ## Choose your client
 
-GitHub commands target the default branch after merge. To test this PR, use a local checkout of the branch. Start a fresh session after changes. Uninstalling a plugin leaves projects intact.
+GitHub commands target the default branch. Start a fresh session after changes. Uninstalling a plugin leaves projects intact.
 
 ### Codex
 
@@ -57,4 +57,4 @@ Windows discovery checks common install folders and PATH. POSIX shells search fo
 
 If watching fails, keep the saved project and retry the viewer. On conflicts, check the current revision and ownership before editing. See [recovery](shared/help.md). Optional stdio MCP uses the upstream engine with an explicit artwork root. No automatic server, hooks or downloads.
 
-Tested on Linux with local plugin installs, headless edits, stale revision rejection, PNG, PSD, MP4 and MCP. Windows desktop discovery, live handoff, and model-driven sessions need separate testing. [MIT](LICENSE) covers this repository. The engine is distributed separately under [PhotoMind's license](https://github.com/WanX609/PhotoMind/blob/main/LICENSING.md).
+Tested on Linux with local plugin installs, headless edits, stale revision rejection, PNG, PSD, MP4 and MCP. Windows tests covered Codex installation from GitHub, portable discovery, live painting and handoff. Claude Code loading was simulated on Windows. Fresh installer discovery and model-driven sessions remain unverified. [MIT](LICENSE) covers this repository. The engine is distributed separately under [PhotoMind's license](https://github.com/WanX609/PhotoMind/blob/main/LICENSING.md).

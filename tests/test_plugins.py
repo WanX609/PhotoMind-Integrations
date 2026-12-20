@@ -20,6 +20,12 @@ class Packaging(unittest.TestCase):
                 self.assertIn(f'--agent "{agent}"', skill)
                 self.assertIn("--base REV", skill)
                 self.assertLess(len(skill), 2500)
+                if platform == "codex":
+                    self.assertIs(meta["requires_local_executor"], True)
+                    listing = meta["interface"]
+                    self.assertTrue(0 < len(listing["shortDescription"]) <= 30)
+                    for key in ("composerIcon", "logo"):
+                        self.assertIn(listing[key].removeprefix("./"), paths)
                 if platform == "dsh":
                     patch = (base / meta["dsh"]["bundle"]["patch"]).read_text()
                     self.assertIn("name: " + meta["name"], patch)

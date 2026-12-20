@@ -11,7 +11,7 @@
 
 ## Codex
 
-参考 [OpenAI 官方示例](https://github.com/openai/plugins) 中的 GitHub、Figma 插件、[市场清单](https://github.com/openai/plugins/blob/main/.agents/plugins/marketplace.json)及 [Codex 插件文档](https://developers.openai.com/codex/plugins/)。本项目只需要 skills 和图标。用根清单添加测试来源，安装 photomind@photomind-tools 后检查缓存及图标。用新版稳定客户端再测一次。自托管 Git 来源可以独立分发。官方精选目录的开放投稿入口尚未核实，届时按 OpenAI 官网或账号实际提供的提交流程填写仓库、插件子目录 plugins/codex、版本和审核材料。不要把自己添加 Git 来源视为官方收录。
+按 [OpenAI 桌面插件说明](https://developers.openai.com/plugins/deploy/desktop-only)使用 Skills only。插件调用本地命令，因此在 .codex-plugin/plugin.json 顶层声明 requires_local_executor。插件不注册 MCP。按[提交流程](https://developers.openai.com/plugins/deploy/submission)选择已验证的开发者身份，上传 tools/package.py 生成的 photomind-codex-版本号.zip，检查自动扫描结果和目录分类。提交前由发布者核对政策声明。Git 安装与目录审核相互独立。
 
 ## Claude Code
 
