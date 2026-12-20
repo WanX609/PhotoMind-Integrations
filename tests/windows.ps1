@@ -26,12 +26,18 @@ public class TestCli {
     $env:PM_VERSION = 'Impasto 0.9.0'
     $env:PM_ARGS = '-I -B -X utf8 -m impasto --version'
     $p = & $discover
-    if ($p.cli -ne $python -or $p.desktop -ne $env:PHOTOMIND_DESKTOP) { throw 'Portable mismatch' }
+    # Windows runners can expose TEMP as an 8.3 alias. Compare resolved file names.
+    if ($p.cli -ne (Get-Item -LiteralPath $python).FullName -or
+        $p.desktop -ne (Get-Item -LiteralPath $env:PHOTOMIND_DESKTOP).FullName) {
+        throw "Portable mismatch: $($p.cli) / $python, $($p.desktop) / $env:PHOTOMIND_DESKTOP"
+    }
+    $a = $p.prefix
+    if ((& $p.cli @a --version) -ne $env:PM_VERSION) { throw 'Unusable CLI prefix' }
     $env:PHOTOMIND_CLI = Join-Path $dir 'impasto.exe'
     Copy-Item $python $env:PHOTOMIND_CLI
     $env:PM_ARGS = '--version'
     $p = & $discover
-    if ($p.cli -ne $env:PHOTOMIND_CLI -or $p.prefix.Count -ne 0) { throw 'Override mismatch' }
+    if ($p.cli -ne (Get-Item -LiteralPath $env:PHOTOMIND_CLI).FullName -or $p.prefix.Count -ne 0) { throw 'Override mismatch' }
     $env:PM_VERSION = 'Impasto 0.8.0'
     try { & $discover; throw 'Old version accepted' }
     catch { if ($_.Exception.Message -notlike 'Expected Impasto*') { throw } }
