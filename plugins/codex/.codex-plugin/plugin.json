@@ -1,0 +1,28 @@
+{
+  "name": "photomind",
+  "version": "0.1.0",
+  "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "author": {
+    "name": "WanX609"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/WanX609/PhotoMind-Integrations",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "PhotoMind",
+    "shortDescription": "The most agent-native Photoshop",
+    "developerName": "WanX609",
+    "category": "Design",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "用 PhotoMind 画一幅雨夜街景，保留分层工程并导出 PNG。"
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
+    "brandColor": "#453283",
+    "longDescription": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
+  }
+}

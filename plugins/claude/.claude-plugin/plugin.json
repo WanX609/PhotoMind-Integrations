@@ -1,0 +1,10 @@
+{
+  "name": "photomind",
+  "version": "0.1.0",
+  "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "author": {
+    "name": "WanX609"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/WanX609/PhotoMind-Integrations"
+}
