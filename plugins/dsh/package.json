@@ -1,0 +1,25 @@
+{
+  "name": "dsh-plugin-photomind",
+  "version": "0.1.0",
+  "description": "PhotoMind — an agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "author": {
+    "name": "WanX609"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/WanX609/PhotoMind-Integrations",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skills"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

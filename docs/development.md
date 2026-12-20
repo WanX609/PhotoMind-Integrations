@@ -1,0 +1,53 @@
+# 开发与验证
+
+## 设计依据
+
+核对 [PhotoMind README](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/README.md)、[设计原则](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/DESIGN.md)、[接入文档](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/docs/INTEGRATION.md)、[命令行实现](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/python/impasto/cli.py)与 [live.watch](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/python/impasto/live.py)。目标版本以 impasto --version 为准，桌面安装包有单独版本。
+
+- 客户端只需发现一个短技能。技能给出常用命令和修订规则。观看、安装与恢复说明单独加载。笔刷、动作签名由本地 reference 按主题提供。创作方法和是否试稿由 Agent 决定。高密度笔触可以调用公开 Python SDK。
+- 发现只在调用技能后运行。脚本返回已验证的可执行路径或 PowerShell 参数数组。CLI 后续直接执行，保留原生输出、退出码和权限控制。用户提供的覆盖若无效就停止，避免误用另一套引擎。PATH 和安装位置必须可信，版本检查不验证软件签名。
+- Windows 使用桌面交接命令中的 Python 和公开文档列出的 [runtime/python.exe](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/docs/PERFORMANCE.md) 作为发现线索。目录位置只作候选，用 -I -B -X utf8 -m impasto --version 验证。无需解析桌面私有配置、配对协议、数据库或插件状态。建议主程序未来公开稳定的 CLI 启动器及机器可读能力清单，减少安装目录猜测和版本白名单维护。
+- Codex 和 Claude 使用各自的 marketplace.json 指向独立插件目录。DSH 使用 Cordis patch 插入声明 skills 依赖的 provider，list 不读文件，get 才加载正文。无自建工具循环、后台进程、网络访问或安装钩子。各平台安装缓存可能只包含插件根目录，因此同步可独立复制的普通文件，禁用跨目录依赖。
+
+## 开发命令
+
+在仓库根目录使用 Python 3.10+ 和 Node.js 22+（当前测试 24，含 npm）。插件生产环境不需要安装本仓库的开发依赖。编辑 shared/ 后运行同步，提交生成的副本。单个平台升级只改对应清单中的 version，使用该平台的 --platform 参数。公共内容有变化时为每个受影响的平台升版。
+
+```sh
+python3 tools/package.py --sync
+python3 -m unittest discover -s tests -v
+node tests/dsh.mjs
+python3 tools/package.py
+python3 tools/package.py --platform dsh
+(cd dist && sha256sum -c *.sha256)
+```
+
+打包前自动核对共享内容。GitHub Actions 运行快速测试、Windows 模拟发现测试和打包，只上传工作流工件。ZIP 是单插件目录的归档，Git 安装要保留仓库顶层市场文件。DSH 的 tgz 通过 npm pack --ignore-scripts 生成并检查文件列表。不要运行 npm publish。
+
+## 可选 MCP
+
+仅在用户需要持久试画、结构化工具或客户端不方便运行 CLI 时配置。按[主程序安装文档](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md)安装 mcp extra。在客户端的本地 stdio 配置中将 command 指向 impasto 的绝对路径，args 设为 `["mcp","--root","/absolute/art-folder"]`。只授权已存在的专用画作目录。提供给工具的工程路径相对该目录。关闭连接会丢失内存试稿。卸载插件时单独删除手工添加的服务器条目。无需监听网络端口。
+
+## 验证记录与复测
+
+Linux，PhotoMind fd15e1d，Impasto 0.9.0。激活单独安装了该引擎及 MCP extra 的环境后，从仓库根目录执行以下命令。工程、图片及视频均在临时目录内生成。
+
+```sh
+TEST_VIDEO=1 python tests/engine.py
+python tests/mcp_smoke.py
+```
+
+不提供 TEST_VIDEO 则不执行视频导出。检查了中文与空格路径、PNG 像素、试画不落盘、真实改稿、过期基准退出 3 且修订不变、重开工程、PSD 文件头与非扁平回执、MP4 容器标识、MCP 初始化与默认八项工具的列举及 create/info 修订一致性。尚未用 Photoshop 验收图层或逐帧审片。
+
+| 客户端 | Linux 本地实测 |
+| --- | --- |
+| Codex CLI 0.172.0-alpha.2 | 本地市场添加、安装、移除、重装、从安装缓存发现 CLI |
+| Claude Code 2.1.353 | 本地市场验证及更新、安装、移除、重装、安装缓存发现、plugin validate --profile directory plugins/claude |
+| DSH 0.3.0-rc.4 | tgz 安装、--dump-config、移除与重装，在真实 Cordis 和 SkillRegistry 中列出、读取、卸载技能 |
+
+未验证有模型凭证的对话触发、跨版本远端更新或市场在线审核。PowerShell 脚本已在 Linux 做解析检查。Windows 工作流用模拟可执行文件测试参数传递，以下仍需 Windows x64 本机验收。
+
+1. 全新用户安装桌面版，不设置变量，检查 discover.ps1 的 cli、version 和 desktop。用含空格与中文的便携包路径再测 PHOTOMIND_DESKTOP，确认没有调用其他安装。
+2. 三个客户端分别发起实时新建，确认 watch=ready 后才收到首笔。拒绝启动权限，确认只留一份空稿。恢复权限，重新连接并在同一文件继续。
+3. 使用受限保存目录，确认失败后只申请必要权限。人工接手后用旧修订提交，应拒绝写入。确认断开观看没有转移写入权。
+4. 在新会话重开 .photomind 与 .impasto，检查图层、中文标签和导出文件。独立卸载各插件，确认原工程与另外两个客户端不受影响。
