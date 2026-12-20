@@ -7,7 +7,7 @@
     {
       "name": "photomind",
       "source": "./plugins/claude",
-      "description": "PhotoMind — an agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
+      "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
     }
   ],
   "description": "Local PhotoMind painting skills for Claude Code."

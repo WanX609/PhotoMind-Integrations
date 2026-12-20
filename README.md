@@ -2,7 +2,7 @@
 
 **Why ask an agent that doesn’t need a mouse to use software built around one?**
 
-So I built PhotoMind, an agent-native Photoshop. It lets an LLM paint one stroke at a time, with very little back-and-forth.
+So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one stroke at a time, with very little back-and-forth.
 
 [English](README.en.md) · [开发与验证](docs/development.md) · [市场投稿指南](docs/markets.md)
 

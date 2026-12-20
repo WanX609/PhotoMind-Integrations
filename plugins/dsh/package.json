@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-photomind",
   "version": "0.1.0",
-  "description": "PhotoMind — an agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
   "author": {
     "name": "WanX609"
   },

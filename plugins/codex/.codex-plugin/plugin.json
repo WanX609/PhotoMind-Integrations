@@ -1,7 +1,7 @@
 {
   "name": "photomind",
   "version": "0.1.0",
-  "description": "PhotoMind — an agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
+  "description": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally.",
   "author": {
     "name": "WanX609"
   },
@@ -10,7 +10,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "PhotoMind",
-    "shortDescription": "An agent-native Photoshop",
+    "shortDescription": "The most agent-native Photoshop",
     "developerName": "WanX609",
     "category": "Design",
     "capabilities": [
@@ -23,6 +23,6 @@
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "brandColor": "#453283",
-    "longDescription": "PhotoMind — an agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
+    "longDescription": "PhotoMind — the most agent-native Photoshop. Paint stroke by stroke, revise editable projects and export layered artwork locally."
   }
 }
