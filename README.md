@@ -10,7 +10,7 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 在 Codex、Claude Code 或 DeepSeek Harness（DSH）里直接说「用 PhotoMind 画一张日落海报，保留可编辑工程，另给我一份 PNG」。插件让 Agent 使用本机的 [PhotoMind](https://github.com/WanX609/PhotoMind) 绘画、试稿、继续编辑和导出。无需安装桌面端的人机协作或快捷键插件。
 
-**候选版为 Codex 0.1.1、Claude Code 和 DSH 0.1.0。** 三个平台独立安装。没有向官方目录投稿或发布 Release。插件只提供按需加载的技能与本地发现脚本，不捆绑引擎，不自动注册 MCP、启动服务或下载软件。
+**候选版为 Codex 0.1.1、Claude Code 和 DSH 0.1.0。** 三个平台独立安装。可从本仓库安装，或[下载插件包和校验文件](https://github.com/WanX609/PhotoMind-Integrations/releases/latest)。插件只提供按需加载的技能与本地发现脚本，不捆绑引擎，不自动注册 MCP、启动服务或下载软件。
 
 ## 准备画室
 
@@ -41,7 +41,7 @@ codex plugin add photomind@photomind-tools
 
 ### DeepSeek Harness
 
-使用带技能服务的 DSH 0.3（实测 0.3.0-rc.4）。下载本仓库 CI 生成的 photomind-plugins 工件，解压后在含 tgz 的目录执行。或在仓库根目录运行 `python tools/package.py --platform dsh`，进入 dist。将 paint 换成你使用的配置名。
+使用带技能服务的 DSH 0.3（实测 0.3.0-rc.4）。下载 [DSH 插件包](https://github.com/WanX609/PhotoMind-Integrations/releases/download/plugins-1/dsh-plugin-photomind-0.1.0.tgz)，无需解压，在下载目录执行下方命令。或在仓库根目录运行 `python tools/package.py --platform dsh`，进入 dist。将 paint 换成你使用的配置名。
 
 ```sh
 dsh plugin --profile paint add ./dsh-plugin-photomind-0.1.0.tgz
