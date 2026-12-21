@@ -1,7 +1,7 @@
 {
   "name": "photomind",
-  "version": "0.1.1",
-  "description": "Create and revise editable PhotoMind paintings with a separately installed local Impasto 0.9.x engine.",
+  "version": "0.2.0",
+  "description": "Create and revise editable PhotoMind paintings with a local Impasto 0.9.x engine.",
   "author": {
     "name": "WanX609"
   },
@@ -23,7 +23,7 @@
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
     "brandColor": "#453283",
-    "longDescription": "Create layered paintings, preview changes and export PNG or layered PSD files. Requires local command execution, access to your artwork folder and a separate Impasto 0.9.x installation. Live viewing requires PhotoMind on Windows. Video export requires FFmpeg.",
+    "longDescription": "Create layered paintings, preview changes and export PNG or layered PSD files. Requires local command execution, access to your artwork folder and Impasto 0.9.x (downloaded only with approval). Live viewing requires PhotoMind on Windows. Video export requires FFmpeg.",
     "websiteURL": "https://github.com/WanX609/PhotoMind-Integrations",
     "supportURL": "https://github.com/WanX609/PhotoMind-Integrations/issues"
   },

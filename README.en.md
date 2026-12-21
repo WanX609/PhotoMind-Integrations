@@ -6,11 +6,11 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 [中文](README.md) · [Development and verification](docs/development.md) · [Marketplace guide](docs/markets.md)
 
-Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Candidate versions are 0.1.1 for Codex and 0.1.0 for Claude Code and DSH. Install from GitHub or [download packages and checksums](https://github.com/WanX609/PhotoMind-Integrations/releases/latest).
+Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Version 0.2.0 shares one engine across clients. Install from GitHub or [download packages and checksums](https://github.com/WanX609/PhotoMind-Integrations/releases/latest).
 
 ## Before installing
 
-Build the [Impasto 0.9.x engine](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md) from source and start your agent in its activated environment. For live viewing, build the [Windows x64 desktop app](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md) or use an existing trusted installation. Video needs FFmpeg. Grant shell and artwork folder access on the same machine. A cloud agent cannot see a separate PC's viewer. Trust the executable search path and consider which file paths, images and command results your agent sends to its model provider.
+Install the plugin and ask “Paint an oil landscape”. Name PhotoMind explicitly if needed. Reuse local Impasto 0.9.x or approve a verified Headless download from PhotoMind GitHub Releases to continue painting. No Python setup or compilation. Targets Windows x64, macOS 15 Intel/Apple Silicon and Ubuntu 22.04 compatible x64. See [updates and removal](shared/help.md). The Windows desktop app is optional for live viewing. Video needs FFmpeg. Grant shell and artwork folder access on the same machine. A cloud agent cannot see a separate PC's viewer. Trust the executable search path and consider which file paths, images and command results your agent sends to its model provider.
 
 ## Choose your client
 
@@ -37,10 +37,10 @@ For local installation run `claude plugin marketplace add .` from the checkout r
 
 ### DeepSeek Harness
 
-Use a DSH 0.3 profile with the skills service (tested on 0.3.0-rc.4). [Download the DSH tarball](https://github.com/WanX609/PhotoMind-Integrations/releases/download/plugins-1/dsh-plugin-photomind-0.1.0.tgz) and open a terminal in its folder, or run `python tools/package.py --platform dsh` and enter dist. Keep the tarball for reinstalls. Substitute your profile for paint.
+Use a DSH 0.3 profile with the skills service (tested on 0.3.0-rc.4). [Download the DSH tarball](https://github.com/WanX609/PhotoMind-Integrations/releases/latest) and open a terminal in its folder, or run `python tools/package.py --platform dsh` and enter dist. Keep the tarball for reinstalls. Substitute your profile for paint.
 
 ```sh
-dsh plugin --profile paint add ./dsh-plugin-photomind-0.1.0.tgz
+dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.0.tgz
 dsh --profile paint --dump-config
 dsh --profile paint
 ```

@@ -1,38 +1,38 @@
 #!/bin/sh
-# Print just the verified executable. Don't evaluate user-supplied command strings.
+# Only the verified absolute path goes to stdout.
 set -eu
+status=1
+probe() {
+    case "$1" in /*) ;; *) return ;; esac
+    if [ -f "$1" ] && [ -x "$1" ] && version=$("$1" --version); then
+        patch=${version#"Impasto 0.9."}
+        case "$patch" in ''|*[!0-9]*) status=2; return ;; esac
+        [ "$version" != "$patch" ] || { status=2; return; }
+        printf '%s\n' "$version" >&2
+        printf '%s\n' "$1"
+        exit 0
+    fi
+    return 0
+}
 if [ -n "${PHOTOMIND_CLI:-}" ]; then
-    cli=$PHOTOMIND_CLI
+    probe "$PHOTOMIND_CLI"
 else
-    cli=
-    old_ifs=$IFS
+    if [ -n "${HOME:-}" ]; then
+        base=$HOME/.photomind/headless
+        if [ -f "$base/active" ] && read -r id < "$base/active"; then
+            case "$id" in *[!a-zA-Z0-9.]*|*..*) ;; engine.?*) probe "$base/$id/impasto" ;; esac
+        fi
+        probe "$HOME/Applications/PhotoMind.app/Contents/Resources/bin/photomind"
+        probe "$HOME/.local/bin/impasto"
+    fi
+    probe /Applications/PhotoMind.app/Contents/Resources/bin/photomind
     IFS=:
     set -f
-    for dir in ${PATH:-} "${HOME:-}/.local/bin" /opt/homebrew/bin /usr/local/bin; do
+    for dir in ${PATH:-} /opt/homebrew/bin /usr/local/bin; do
         case "$dir" in /*) ;; *) continue ;; esac
         [ "$(cd "$dir" 2>/dev/null && pwd -P)" != "$(pwd -P)" ] || continue
-        if [ -x "$dir/impasto" ] && [ -f "$dir/impasto" ]; then
-            cli=$dir/impasto
-            break
-        fi
+        probe "$dir/impasto"
     done
-    IFS=$old_ifs
 fi
-case "$cli" in
-    /*) ;;
-    *) echo 'Install Impasto or set PHOTOMIND_CLI to its absolute path. See https://github.com/WanX609/PhotoMind/blob/main/docs/START.md' >&2; exit 1 ;;
-esac
-if ! version=$("$cli" --version); then
-    echo 'Cannot start Impasto. Check executable permissions and installation.' >&2
-    exit 1
-fi
-patch=${version#"Impasto 0.9."}
-case "$patch" in
-    ''|*[!0-9]*) echo 'Expected Impasto 0.9.x. Check PHOTOMIND_CLI or update the plugin/engine.' >&2; exit 2 ;;
-esac
-if [ "$patch" = "$version" ]; then
-    echo 'Unexpected CLI identity. Check PHOTOMIND_CLI.' >&2
-    exit 2
-fi
-printf '%s\n' "$version" >&2
-printf '%s\n' "$cli"
+echo 'Expected Impasto 0.9.x. Check PHOTOMIND_CLI or request a Headless installation.' >&2
+exit "$status"

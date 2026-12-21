@@ -14,9 +14,9 @@ class Engine(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             self.run_session(Path(folder))
 
-    def run_session(self, root):
+    def run_session(self, root, skill=None):
         env = dict(os.environ, IMPASTO_LIVE="0", PYTHONUTF8="1")
-        shared = Path(__file__).resolve().parents[1] / "shared"
+        shared = skill or Path(__file__).resolve().parents[1] / "shared"
         if os.name == "nt":
             env["PM_DISCOVER"] = str(shared / "discover.ps1")
             command = [

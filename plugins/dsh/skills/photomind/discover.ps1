@@ -27,37 +27,37 @@ if ($desktop) {
     }
 }
 
-$cli = $env:PHOTOMIND_CLI
-if (!$cli -and $desktop) {
-    $folder = Split-Path -LiteralPath $desktop
-    foreach ($relative in 'runtime\python.exe','current\runtime\python.exe') {
-        $candidate = Join-Path $folder $relative
-        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-            $cli = $candidate
-            break
-        }
+function Candidates {
+    if ($env:PHOTOMIND_CLI) {
+        Require-Path $env:PHOTOMIND_CLI
+        return
     }
-}
-if (!$cli) {
+    $base = Join-Path $env:LOCALAPPDATA 'PhotoMind\headless'
+    $pointer = Join-Path $base 'active'
+    if (Test-Path -LiteralPath $pointer -PathType Leaf) {
+        $id = [IO.File]::ReadAllText($pointer).Trim()
+        if ($id -match '^engine\.[a-f0-9]{32}$') { Join-Path $base "$id\runtime\python.exe" }
+    }
+    if ($desktop) {
+        $folder = Split-Path -LiteralPath $desktop
+        Join-Path $folder 'runtime\python.exe'
+        Join-Path $folder 'current\runtime\python.exe'
+    }
     foreach ($dir in ($env:Path -split ';')) {
         if ($dir -notmatch '^[A-Za-z]:[\\/]' -or [IO.Path]::GetFullPath($dir) -eq $PWD.Path) { continue }
-        $candidate = Join-Path $dir 'impasto.exe'
-        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-            $cli = $candidate
-            break
-        }
+        Join-Path $dir 'impasto.exe'
     }
 }
-if (!$cli) {
-    throw 'Install PhotoMind or set PHOTOMIND_CLI to impasto.exe or the Python executable in the desktop handoff. https://github.com/WanX609/PhotoMind'
+foreach ($candidate in (Candidates)) {
+    if (!(Test-Path -LiteralPath $candidate -PathType Leaf)) { continue }
+    $cli = Require-Path $candidate
+    $prefix = @()
+    if ([IO.Path]::GetFileName($cli) -eq 'python.exe') {
+        $prefix = @('-I','-B','-X','utf8','-m','impasto')
+    }
+    try { $version = & $cli @prefix --version } catch { continue }
+    if ($LASTEXITCODE -eq 0 -and $version -is [string] -and $version -match '^Impasto 0\.9\.\d+$') {
+        return [pscustomobject]@{ cli=$cli; prefix=$prefix; version=$version; desktop=$desktop }
+    }
 }
-$cli = Require-Path $cli
-$prefix = @()
-if ([IO.Path]::GetFileName($cli) -eq 'python.exe') {
-    $prefix = @('-I','-B','-X','utf8','-m','impasto')
-}
-$version = & $cli @prefix --version
-if ($LASTEXITCODE -ne 0 -or $version -notmatch '^Impasto 0\.9\.\d+$') {
-    throw 'Expected Impasto 0.9.x. Check permissions and PHOTOMIND_CLI or update the plugin/engine.'
-}
-[pscustomobject]@{ cli=$cli; prefix=$prefix; version=$version; desktop=$desktop }
+throw 'Expected Impasto 0.9.x. Check PHOTOMIND_CLI or request a Headless installation.'

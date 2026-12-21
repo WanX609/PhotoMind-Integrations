@@ -7,7 +7,7 @@ export const inject = ['skills']
 const file = fileURLToPath(new URL('./skills/photomind/SKILL.md', import.meta.url))
 const summary = {
   name,
-  description: 'Draw, edit or export PhotoMind paintings. 绘画、改稿、导出 .photomind 和 .impasto 工程。',
+  description: 'Draw or paint original artwork, including oil paintings. 请帮我画一幅画、画油画、用 PhotoMind 绘画、改稿或导出 .photomind 和 .impasto。',
   invocation: { modelInvocable: true, userInvocable: true },
   provider: 'dsh-photomind',
   source: 'bundled',

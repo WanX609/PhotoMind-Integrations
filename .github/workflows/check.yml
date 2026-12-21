@@ -35,3 +35,42 @@ jobs:
             Write-Output "::error::$($_.Exception.Message) $($_.InvocationInfo.PositionMessage)"
             throw
           }
+
+  release:
+    needs: [package, windows]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: photomind-plugins
+          path: dist
+      - name: Verify published assets and paint using the released engine
+        run: |
+          (cd dist && sha256sum -c *.sha256)
+          tag=$(cat shared/headless.version)
+          [[ "$tag" =~ ^headless-0\.9\.[0-9]+-[0-9]+$ ]]
+          url=https://github.com/WanX609/PhotoMind/releases/download/$tag
+          for asset in photomind-{windows-x86_64.zip,macos-arm64.tar.gz,macos-x86_64.tar.gz}; do
+            curl -fsSL --retry 2 "$url/$asset.sha256" -o "$asset.sha256"
+            curl -fsSL --retry 2 "$url/$asset" -o "$asset"
+            test "$(sha256sum "$asset")" = "$(cat "$asset.sha256")"
+          done
+          python3 -m pip install --target "$RUNNER_TEMP/test-deps" Pillow
+          export HOME="$RUNNER_TEMP/clean home"
+          mkdir -p "$HOME"
+          sh plugins/codex/skills/photomind/install.sh --install
+          PYTHONPATH="$RUNNER_TEMP/test-deps" python3 tests/engine.py
+      - name: Publish a new plugin set only once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=plugins-$(node -p "require('./plugins/dsh/package.json').version")
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes dist/*
+          fi
