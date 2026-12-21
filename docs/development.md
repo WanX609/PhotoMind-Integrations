@@ -7,6 +7,7 @@
 - 用户目录为 Windows 的 `%LOCALAPPDATA%\PhotoMind\headless` 或其他系统的 `~/.photomind/headless`。仅信任自己的用户目录和 PATH。显式 CLI 覆盖无效时先解决覆盖问题。
 - 从 [PhotoMind Releases](https://github.com/WanX609/PhotoMind/releases) 获取固定版本与同源 SHA256。可检测损坏，不能抵御发布账户被接管。网络失败检查代理和版本是否已发布。缺包时停止，不自动切源码。
 - 更新插件不会升级兼容引擎。明确授权升级时执行新插件内 `sh install.sh --update` 或 `& .\install.ps1 -Update`。通过版本及笔刷查询后原子切换 active。旧目录保留。关闭所有客户端后可把 active 改为旧 engine.* 目录名一行，或清理不用的目录。卸载插件保留引擎。完全卸载只删除上述 headless 目录。画作须另存。
+- 优先固定带齐四个平台无头包的桌面正式标签（如 v0.19.0）。单独发行引擎时也可固定独立标签（如 headless-0.9.0-1）。避免随最新版漂移。
 - 发行顺序为引擎先发布，确认四个平台附件后同步 shared/headless.version、三个插件版本和生成副本，再发布插件。用 `python tools/package.py` 打包后，Linux 下安装测试依赖 Pillow，运行 `PM_BUNDLE=/绝对路径/photomind-linux-x86_64.tar.gz python -m unittest discover -s tests -v`，同目录需有 .sha256。该测试替换下载传输，解包、首画、冲突检测、PNG 和分层 PSD 为真实执行。Windows 单元测试模拟下载与 CLI。仍需各宿主实测自然语言选中、授权和续画。
 
 ## 设计依据
@@ -33,7 +34,9 @@ python3 tools/package.py --platform dsh
 
 打包前自动核对共享内容。PR 运行快速测试、Windows 模拟安装和打包，只上传工作流工件。合入 main 后还会校验四个平台的引擎包并在 Linux 上完成首画，再以 DSH 版本号创建新的插件合集，已有标签不会覆盖。ZIP 是单插件目录的归档，Git 安装要保留仓库顶层市场文件。DSH 的 tgz 通过 npm pack --ignore-scripts 生成并检查文件列表。不要运行 npm publish。
 
-0.2.0 在 Windows x64 的独立用户目录中用 Windows PowerShell 5.1 验证了实际下载。进程未继承处理器架构变量。Codex 的安装脚本从公开发行页下载并验证 Headless，Claude Code 和 DSH 复用同一份引擎。三套脚本均完成中文路径下的试画、改稿、冲突拒绝及 PNG、分层 PSD 和 MP4 导出。测试直接运行插件脚本，未覆盖模型选择技能或用户授权对话。
+0.2.0 和 0.2.1 在 Windows x64 的独立用户目录中用 Windows PowerShell 5.1 验证了实际下载。另用测试夹具检查进程未继承处理器架构变量时的安装。Codex 的安装脚本从公开发行页下载并验证 Headless，Claude Code 和 DSH 复用同一份引擎。三套脚本均完成中文路径下的试画、改稿、冲突拒绝及 PNG、分层 PSD 和 MP4 导出。测试直接运行插件脚本，未覆盖模型选择技能或用户授权对话。
+
+0.2.1 使用 PhotoMind v0.19.0 的正式附件。干净目录首次安装取得 Impasto 0.9.1。另一份目录里已有 0.9.0，安装时沿用原引擎，主动更新后三个客户端的脚本都找到了 0.9.1，原来的 0.9.0 仍可运行。
 
 ## 可选 MCP
 

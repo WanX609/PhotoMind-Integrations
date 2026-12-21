@@ -10,7 +10,7 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 在 Codex、Claude Code 或 DeepSeek Harness（DSH）里直接说「用 PhotoMind 画一张日落海报，保留可编辑工程，另给我一份 PNG」。插件让 Agent 使用本机的 [PhotoMind](https://github.com/WanX609/PhotoMind) 绘画、试稿、继续编辑和导出。无需安装桌面端的人机协作或快捷键插件。
 
-**插件 0.2.0**。只安装你使用的客户端插件，三个客户端可以共用同一份引擎。无需常驻服务或 MCP。
+**插件 0.2.1**　首次下载使用 [PhotoMind 0.19.0](https://github.com/WanX609/PhotoMind/releases/tag/v0.19.0) 中的 Impasto 0.9.1，已有兼容引擎会继续复用。只安装你使用的客户端插件，三个客户端可以共用同一份引擎。无需常驻服务或 MCP。
 
 ## 准备画室
 
@@ -44,7 +44,7 @@ codex plugin add photomind@photomind-tools
 使用带技能服务的 DSH 0.3（实测 0.3.0-rc.4）。下载 [DSH 插件包](https://github.com/WanX609/PhotoMind-Integrations/releases/latest)，无需解压，在下载目录执行下方命令。或在仓库根目录运行 `python tools/package.py --platform dsh`，进入 dist。将 paint 换成你使用的配置名。
 
 ```sh
-dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.0.tgz
+dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.1.tgz
 dsh --profile paint --dump-config
 dsh --profile paint
 ```

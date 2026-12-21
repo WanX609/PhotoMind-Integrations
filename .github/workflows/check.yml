@@ -54,7 +54,7 @@ jobs:
         run: |
           (cd dist && sha256sum -c *.sha256)
           tag=$(cat shared/headless.version)
-          [[ "$tag" =~ ^headless-0\.9\.[0-9]+-[0-9]+$ ]]
+          [[ "$tag" =~ ^(headless-0\.9\.[0-9]+-[0-9]+|v[0-9]+\.[0-9]+\.[0-9]+)$ ]]
           url=https://github.com/WanX609/PhotoMind/releases/download/$tag
           for asset in photomind-{windows-x86_64.zip,macos-arm64.tar.gz,macos-x86_64.tar.gz}; do
             curl -fsSL --retry 2 "$url/$asset.sha256" -o "$asset.sha256"

@@ -27,13 +27,15 @@ set -eu
 while [ "$1" != -o ]; do shift; done
 echo "$3" >> "$HOME/requests"
 case "$3" in
-    https://github.com/WanX609/PhotoMind/releases/download/headless-*/photomind-linux-x86_64.tar.gz*)
+    https://github.com/WanX609/PhotoMind/releases/download/"$PM_EXPECTED_TAG"/photomind-linux-x86_64.tar.gz*)
         cp "$HOME/${3##*/}" "$2" ;;
     *) exit 9 ;;
 esac
 """)
         curl.chmod(0o700)
-        self.env = {"HOME": str(self.home), "PATH": f"{self.home}:/usr/bin:/bin"}
+        tag = (self.skill / "headless.version").read_text().strip()
+        self.assertRegex(tag, r"^(headless-0\.9\.\d+-\d+|v\d+\.\d+\.\d+)$")
+        self.env = {"HOME": str(self.home), "PATH": f"{self.home}:/usr/bin:/bin", "PM_EXPECTED_TAG": tag}
 
     def fixture(self, version):
         exe = self.home / "fake"

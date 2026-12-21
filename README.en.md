@@ -6,7 +6,7 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 [中文](README.md) · [Development and verification](docs/development.md) · [Marketplace guide](docs/markets.md)
 
-Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Version 0.2.0 shares one engine across clients. Install from GitHub or [download packages and checksums](https://github.com/WanX609/PhotoMind-Integrations/releases/latest).
+Ask Codex, Claude Code or DeepSeek Harness (DSH) to paint with [PhotoMind](https://github.com/WanX609/PhotoMind), revise editable strokes, watch a new painting on Windows or export a layered PSD. Each client gets a small on-demand skill and local discovery scripts. No desktop collaboration or shortcut plugin is required. Version 0.2.1 shares one engine across clients. A fresh install uses Impasto 0.9.1 from [PhotoMind 0.19.0](https://github.com/WanX609/PhotoMind/releases/tag/v0.19.0). Existing compatible engines stay in place. Install from GitHub or [download packages and checksums](https://github.com/WanX609/PhotoMind-Integrations/releases/latest).
 
 ## Before installing
 
@@ -40,7 +40,7 @@ For local installation run `claude plugin marketplace add .` from the checkout r
 Use a DSH 0.3 profile with the skills service (tested on 0.3.0-rc.4). [Download the DSH tarball](https://github.com/WanX609/PhotoMind-Integrations/releases/latest) and open a terminal in its folder, or run `python tools/package.py --platform dsh` and enter dist. Keep the tarball for reinstalls. Substitute your profile for paint.
 
 ```sh
-dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.0.tgz
+dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.1.tgz
 dsh --profile paint --dump-config
 dsh --profile paint
 ```

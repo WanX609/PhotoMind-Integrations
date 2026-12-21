@@ -1,6 +1,6 @@
 {
   "name": "photomind",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Create and revise editable PhotoMind paintings with a local Impasto 0.9.x engine.",
   "author": {
     "name": "WanX609"
