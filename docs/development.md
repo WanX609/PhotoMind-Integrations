@@ -31,7 +31,9 @@ python3 tools/package.py --platform dsh
 (cd dist && sha256sum -c *.sha256)
 ```
 
-打包前自动核对共享内容。GitHub Actions 运行快速测试、Windows 模拟发现测试和打包，只上传工作流工件。ZIP 是单插件目录的归档，Git 安装要保留仓库顶层市场文件。DSH 的 tgz 通过 npm pack --ignore-scripts 生成并检查文件列表。不要运行 npm publish。
+打包前自动核对共享内容。PR 运行快速测试、Windows 模拟安装和打包，只上传工作流工件。合入 main 后还会校验四个平台的引擎包并在 Linux 上完成首画，再以 DSH 版本号创建新的插件合集，已有标签不会覆盖。ZIP 是单插件目录的归档，Git 安装要保留仓库顶层市场文件。DSH 的 tgz 通过 npm pack --ignore-scripts 生成并检查文件列表。不要运行 npm publish。
+
+0.2.0 在 Windows x64 的独立用户目录中用 Windows PowerShell 5.1 验证了实际下载。进程未继承处理器架构变量。Codex 的安装脚本从公开发行页下载并验证 Headless，Claude Code 和 DSH 复用同一份引擎。三套脚本均完成中文路径下的试画、改稿、冲突拒绝及 PNG、分层 PSD 和 MP4 导出。测试直接运行插件脚本，未覆盖模型选择技能或用户授权对话。
 
 ## 可选 MCP
 

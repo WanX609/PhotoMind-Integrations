@@ -8,7 +8,12 @@ if (!$Update) {
     }
 }
 if ($env:PHOTOMIND_CLI) { throw 'Check explicit PHOTOMIND_CLI first.' }
-if (@($env:PROCESSOR_ARCHITECTURE, $env:PROCESSOR_ARCHITEW6432) -notcontains 'AMD64') {
+# Agent hosts may launch PowerShell with a minimal environment. Ask the OS
+# instead of relying on inherited variables when the runtime supports it.
+$runtime = 'System.Runtime.InteropServices.RuntimeInformation' -as [type]
+$x64 = if ($runtime) { $runtime::OSArchitecture -eq 'X64' }
+       else { @($env:PROCESSOR_ARCHITECTURE, $env:PROCESSOR_ARCHITEW6432) -contains 'AMD64' }
+if (!$x64) {
     throw 'No compatible Headless asset.'
 }
 $tag = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'headless.version')).Trim()

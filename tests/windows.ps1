@@ -62,7 +62,16 @@ public class TestCli {
     $install = Join-Path $PSScriptRoot '..\shared\install.ps1'
     try { & $install; throw 'Missing consent' }
     catch { if ($_.Exception.Message -notlike 'Explicit consent*') { throw } }
-    $first = & $install -Install
+    # Some Agent shells omit both variables on a supported x64 host.
+    $architecture, $wow64 = $env:PROCESSOR_ARCHITECTURE, $env:PROCESSOR_ARCHITEW6432
+    try {
+        $env:PROCESSOR_ARCHITECTURE = $null
+        $env:PROCESSOR_ARCHITEW6432 = $null
+        $first = & $install -Install
+    } finally {
+        $env:PROCESSOR_ARCHITECTURE = $architecture
+        $env:PROCESSOR_ARCHITEW6432 = $wow64
+    }
     if ($first.cli -notlike '*headless\engine.*\runtime\python.exe') { throw 'Wrong runtime' }
     if ((& $discover).cli -ne $first.cli) { throw 'Discovery failed' }
     $second = & $install -Update
