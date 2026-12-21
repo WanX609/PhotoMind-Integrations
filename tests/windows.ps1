@@ -15,6 +15,7 @@ try {
 public class TestCli {
     public static int Main(string[] args) {
         var expected = System.Environment.GetEnvironmentVariable("PM_ARGS");
+        if (string.Join(" ", args) == "-I -B -X utf8 -m impasto reference stroke") return 0;
         if (string.Join(" ", args) != expected) return 2;
         System.Console.WriteLine(System.Environment.GetEnvironmentVariable("PM_VERSION"));
         return 0;
@@ -41,6 +42,35 @@ public class TestCli {
     $env:PM_VERSION = 'Impasto 0.8.0'
     try { & $discover; throw 'Old version accepted' }
     catch { if ($_.Exception.Message -notlike 'Expected Impasto*') { throw } }
+
+    # Use the compiled fixture in a real ZIP, mock only the release transport.
+    $env:PHOTOMIND_CLI = $null
+    $env:PHOTOMIND_DESKTOP = $null
+    $env:LOCALAPPDATA = $dir
+    $env:PM_VERSION = 'Impasto 0.9.0'
+    $env:PM_ARGS = '-I -B -X utf8 -m impasto --version'
+    $fixture = Join-Path $dir 'fixture.zip'
+    Compress-Archive -LiteralPath $runtime -DestinationPath $fixture
+    $digest = (Get-FileHash $fixture).Hash
+    function Invoke-WebRequest {
+        param([switch]$UseBasicParsing, $TimeoutSec, $Uri, $OutFile)
+        if ($Uri -like '*.sha256') {
+            return [pscustomobject]@{Content="$digest  photomind-windows-x86_64.zip"}
+        }
+        Copy-Item -LiteralPath $fixture -Destination $OutFile
+    }
+    $install = Join-Path $PSScriptRoot '..\shared\install.ps1'
+    try { & $install; throw 'Missing consent' }
+    catch { if ($_.Exception.Message -notlike 'Explicit consent*') { throw } }
+    $first = & $install -Install
+    if ($first.cli -notlike '*headless\engine.*\runtime\python.exe') { throw 'Wrong runtime' }
+    if ((& $discover).cli -ne $first.cli) { throw 'Discovery failed' }
+    $second = & $install -Update
+    if ($second.cli -eq $first.cli) { throw 'Update failed' }
+    $digest = 'invalid'
+    try { & $install -Update; throw 'Accepted corrupt download' }
+    catch { if ($_.Exception.Message -ne 'SHA256 mismatch') { throw } }
+    if ((& $discover).cli -ne $second.cli) { throw 'Lost active installation' }
 } finally {
     Remove-Item -LiteralPath $dir -Recurse -Force
 }

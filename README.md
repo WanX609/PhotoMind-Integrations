@@ -10,12 +10,12 @@ So I built PhotoMind, the most agent-native Photoshop. It lets an LLM paint one 
 
 在 Codex、Claude Code 或 DeepSeek Harness（DSH）里直接说「用 PhotoMind 画一张日落海报，保留可编辑工程，另给我一份 PNG」。插件让 Agent 使用本机的 [PhotoMind](https://github.com/WanX609/PhotoMind) 绘画、试稿、继续编辑和导出。无需安装桌面端的人机协作或快捷键插件。
 
-**候选版为 Codex 0.1.1、Claude Code 和 DSH 0.1.0。** 三个平台独立安装。可从本仓库安装，或[下载插件包和校验文件](https://github.com/WanX609/PhotoMind-Integrations/releases/latest)。插件只提供按需加载的技能与本地发现脚本，不捆绑引擎，不自动注册 MCP、启动服务或下载软件。
+**插件 0.2.0**。只安装你使用的客户端插件，三个客户端可以共用同一份引擎。无需常驻服务或 MCP。
 
 ## 准备画室
 
-1. 按[引擎指南](https://github.com/WanX609/PhotoMind/blob/main/docs/START.md#安装和打开)从源码安装 Impasto 0.9.x，在激活的环境里启动 Agent。Windows x64 实时观看另需[桌面版](https://github.com/WanX609/PhotoMind/blob/main/desktop/README.md)，目前需自行构建或使用可信的现有安装。视频导出另需 FFmpeg。
-2. Agent 需要本机命令执行权限和画作目录的读写权限。远端沙箱看不到个人电脑的桌面。请只使用可信的安装目录和 PATH。模型提供商可能接收工作路径、预览图和命令结果，请按客户端的隐私策略授权。
+1. 安装插件后试说「请帮我画一幅油画」。优先复用本机 Impasto 0.9.x。找不到时，Agent 应先征求同意，再从 PhotoMind GitHub Releases 下载、校验并安装自带运行环境的 Headless 包，接着画原来的画。无需手动安装 Python 或编译。若客户端未选中技能，请明确说「用 PhotoMind 画」。Windows x64 实时观看可另装桌面版。视频导出另需 FFmpeg。
+2. Agent 需要本机命令执行权限和画作目录的读写权限。远端沙箱看不到个人电脑的桌面。请只使用可信的安装目录和 PATH。模型提供商可能接收工作路径、预览图和命令结果，请按客户端的隐私策略授权。 自动安装目标为 Windows x64、macOS 15 Intel / Apple Silicon、Ubuntu 22.04 x64 兼容系统。详见[更新、回退与卸载](docs/development.md#首次使用与维护)。
 3. 选择一个客户端安装。以下 GitHub 命令默认读取主分支。安装后新开一次会话。
 
 ### Codex
@@ -41,10 +41,10 @@ codex plugin add photomind@photomind-tools
 
 ### DeepSeek Harness
 
-使用带技能服务的 DSH 0.3（实测 0.3.0-rc.4）。下载 [DSH 插件包](https://github.com/WanX609/PhotoMind-Integrations/releases/download/plugins-1/dsh-plugin-photomind-0.1.0.tgz)，无需解压，在下载目录执行下方命令。或在仓库根目录运行 `python tools/package.py --platform dsh`，进入 dist。将 paint 换成你使用的配置名。
+使用带技能服务的 DSH 0.3（实测 0.3.0-rc.4）。下载 [DSH 插件包](https://github.com/WanX609/PhotoMind-Integrations/releases/latest)，无需解压，在下载目录执行下方命令。或在仓库根目录运行 `python tools/package.py --platform dsh`，进入 dist。将 paint 换成你使用的配置名。
 
 ```sh
-dsh plugin --profile paint add ./dsh-plugin-photomind-0.1.0.tgz
+dsh plugin --profile paint add ./dsh-plugin-photomind-0.2.0.tgz
 dsh --profile paint --dump-config
 dsh --profile paint
 ```

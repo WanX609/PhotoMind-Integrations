@@ -1,5 +1,14 @@
 # 开发与验证
 
+## 首次使用与维护
+
+核心验收标准是只安装插件后，用户说一次绘画需求即可完成首画。插件加载与发现均离线。无兼容安装时才请求授权，并在验证成功后继续原任务。不要增加绘画策略或工具目录到常驻上下文。三个客户端共享 shared/ 下的脚本和发行号。
+
+- 用户目录为 Windows 的 `%LOCALAPPDATA%\PhotoMind\headless` 或其他系统的 `~/.photomind/headless`。仅信任自己的用户目录和 PATH。显式 CLI 覆盖无效时先解决覆盖问题。
+- 从 [PhotoMind Releases](https://github.com/WanX609/PhotoMind/releases) 获取固定版本与同源 SHA256。可检测损坏，不能抵御发布账户被接管。网络失败检查代理和版本是否已发布。缺包时停止，不自动切源码。
+- 更新插件不会升级兼容引擎。明确授权升级时执行新插件内 `sh install.sh --update` 或 `& .\install.ps1 -Update`。通过版本及笔刷查询后原子切换 active。旧目录保留。关闭所有客户端后可把 active 改为旧 engine.* 目录名一行，或清理不用的目录。卸载插件保留引擎。完全卸载只删除上述 headless 目录。画作须另存。
+- 发行顺序为引擎先发布，确认四个平台附件后同步 shared/headless.version、三个插件版本和生成副本，再发布插件。用 `python tools/package.py` 打包后，Linux 下安装测试依赖 Pillow，运行 `PM_BUNDLE=/绝对路径/photomind-linux-x86_64.tar.gz python -m unittest discover -s tests -v`，同目录需有 .sha256。该测试替换下载传输，解包、首画、冲突检测、PNG 和分层 PSD 为真实执行。Windows 单元测试模拟下载与 CLI。仍需各宿主实测自然语言选中、授权和续画。
+
 ## 设计依据
 
 核对 [PhotoMind README](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/README.md)、[设计原则](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/DESIGN.md)、[接入文档](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/docs/INTEGRATION.md)、[命令行实现](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/python/impasto/cli.py)与 [live.watch](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/python/impasto/live.py)。目标版本以 impasto --version 为准，桌面安装包有单独版本。
@@ -7,7 +16,7 @@
 - 客户端只需发现一个短技能。技能给出常用命令和修订规则。观看、安装与恢复说明单独加载。笔刷、动作签名由本地 reference 按主题提供。创作方法和是否试稿由 Agent 决定。高密度笔触可以调用公开 Python SDK。
 - 发现只在调用技能后运行。脚本返回已验证的可执行路径或 PowerShell 参数数组。CLI 后续直接执行，保留原生输出、退出码和权限控制。用户提供的覆盖若无效就停止，避免误用另一套引擎。PATH 和安装位置必须可信，版本检查不验证软件签名。
 - Windows 使用桌面交接命令中的 Python 和公开文档列出的 [runtime/python.exe](https://github.com/WanX609/PhotoMind/blob/fd15e1dfb893e4dee315dbb70bd320cf046dae33/docs/PERFORMANCE.md) 作为发现线索。目录位置只作候选，用 -I -B -X utf8 -m impasto --version 验证。无需解析桌面私有配置、配对协议、数据库或插件状态。建议主程序未来公开稳定的 CLI 启动器及机器可读能力清单，减少安装目录猜测和版本白名单维护。
-- Codex 和 Claude 使用各自的 marketplace.json 指向独立插件目录。DSH 使用 Cordis patch 插入声明 skills 依赖的 provider，list 不读文件，get 才加载正文。无自建工具循环、后台进程、网络访问或安装钩子。各平台安装缓存可能只包含插件根目录，因此同步可独立复制的普通文件，禁用跨目录依赖。
+- Codex 和 Claude 使用各自的 marketplace.json 指向独立插件目录。DSH 使用 Cordis patch 插入声明 skills 依赖的 provider，list 不读文件，get 才加载正文。无自建工具循环、后台进程、自动联网或安装钩子。各平台安装缓存可能只包含插件根目录，因此同步可独立复制的普通文件，禁用跨目录依赖。
 
 ## 开发命令
 

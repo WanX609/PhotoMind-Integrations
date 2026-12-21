@@ -19,7 +19,8 @@ def files(platform, sync=False):
     paths = [manifest]
     if platform == "dsh":
         paths.extend(["index.js", "cordis.patch.yml"])
-    for name in ("LICENSE", "SKILL.md", "help.md", "discover.sh", "discover.ps1"):
+    for name in ("LICENSE", "SKILL.md", "help.md", "discover.sh", "discover.ps1",
+                 "install.sh", "install.ps1", "headless.version"):
         if name == "LICENSE":
             source, path = ROOT / name, name
         else:
